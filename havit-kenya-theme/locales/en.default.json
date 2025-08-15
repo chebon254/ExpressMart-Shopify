@@ -1,0 +1,46 @@
+{
+  "general": {
+    "search": {
+      "placeholder": "Search products..."
+    },
+    "account": "Account",
+    "cart": "Cart",
+    "view_all": "View All",
+    "newsletter": {
+      "email_placeholder": "Your email address",
+      "submit": "Subscribe"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to Cart",
+      "sold_out": "Sold Out",
+      "unavailable": "Unavailable",
+      "on_sale": "Sale",
+      "quantity": "Quantity",
+      "in_stock": "In Stock",
+      "out_of_stock": "Out of Stock"
+    }
+  },
+  "sections": {
+    "cart": {
+      "title": "Your Cart",
+      "empty": "Your cart is empty",
+      "continue_shopping": "Continue Shopping",
+      "remove": "Remove",
+      "subtotal": "Subtotal",
+      "checkout": "Checkout",
+      "cart_error": "There was an error updating your cart",
+      "cart_quantity_error_html": "You can only add {{ quantity }} of this item to your cart"
+    },
+    "collection": {
+      "title": "Collection",
+      "sort_by": "Sort by",
+      "filter": "Filter",
+      "no_products": "No products found"
+    }
+  },
+  "accessibility": {
+    "skip_to_content": "Skip to content"
+  }
+}

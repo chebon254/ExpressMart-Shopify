@@ -1,0 +1,186 @@
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__column">
+        <h3>{{ section.settings.column_1_title }}</h3>
+        <ul class="footer__links">
+          {% assign footer_menu_1 = linklists[section.settings.footer_menu_1].links %}
+          {% for link in footer_menu_1 %}
+            <li>
+              <a href="{{ link.url }}" class="footer__link">{{ link.title }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="footer__column">
+        <h3>{{ section.settings.column_2_title }}</h3>
+        <ul class="footer__links">
+          {% assign footer_menu_2 = linklists[section.settings.footer_menu_2].links %}
+          {% for link in footer_menu_2 %}
+            <li>
+              <a href="{{ link.url }}" class="footer__link">{{ link.title }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="footer__column">
+        <h3>{{ section.settings.column_3_title }}</h3>
+        <ul class="footer__links">
+          <li>
+            <span class="footer__link">{{ section.settings.contact_phone }}</span>
+          </li>
+          <li>
+            <span class="footer__link">{{ section.settings.contact_email }}</span>
+          </li>
+          <li>
+            <span class="footer__link">{{ section.settings.contact_address }}</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer__column">
+        <h3>{{ section.settings.newsletter_title }}</h3>
+        <p style="color: #ccc; margin-bottom: 15px;">{{ section.settings.newsletter_text }}</p>
+        
+        <div class="footer__newsletter">
+          <form action="/contact" method="post" id="contact_form" accept-charset="UTF-8" class="footer__newsletter-form">
+            <input type="hidden" name="form_type" value="customer">
+            <input type="hidden" name="utf8" value="✓">
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            
+            <input type="email" 
+                   name="contact[email]" 
+                   class="footer__newsletter-input" 
+                   placeholder="{{ 'general.newsletter.email_placeholder' | t }}"
+                   required>
+            <button type="submit" class="footer__newsletter-btn">
+              {{ 'general.newsletter.submit' | t }}
+            </button>
+          </form>
+        </div>
+
+        <div class="footer__social">
+          {% if settings.social_facebook != blank %}
+            <a href="{{ settings.social_facebook }}" class="footer__social-link" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.77 7.46H14.5v-1.9c0-.9.6-1.1 1-1.1h3V.5h-4.33C10.24.5 9.5 3.44 9.5 5.32v2.15h-3v4h3v12h5v-12h3.85l.42-4z"/>
+              </svg>
+            </a>
+          {% endif %}
+          
+          {% if settings.social_twitter != blank %}
+            <a href="{{ settings.social_twitter }}" class="footer__social-link" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M23.954 4.569c-.885.389-1.83.654-2.825.775 1.014-.611 1.794-1.574 2.163-2.723-.951.555-2.005.959-3.127 1.184-.896-.959-2.173-1.559-3.591-1.559-2.717 0-4.92 2.203-4.92 4.917 0 .39.045.765.127 1.124C7.691 8.094 4.066 6.13 1.64 3.161c-.427.722-.666 1.561-.666 2.475 0 1.71.87 3.213 2.188 4.096-.807-.026-1.566-.248-2.228-.616v.061c0 2.385 1.693 4.374 3.946 4.827-.413.111-.849.171-1.296.171-.314 0-.615-.03-.916-.086.631 1.953 2.445 3.377 4.604 3.417-1.68 1.319-3.809 2.105-6.102 2.105-.39 0-.779-.023-1.17-.067 2.189 1.394 4.768 2.209 7.557 2.209 9.054 0 13.999-7.496 13.999-13.986 0-.209 0-.42-.015-.63.961-.689 1.8-1.56 2.46-2.548l-.047-.02z"/>
+              </svg>
+            </a>
+          {% endif %}
+          
+          {% if settings.social_instagram != blank %}
+            <a href="{{ settings.social_instagram }}" class="footer__social-link" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM5.838 12c0-3.403 2.759-6.162 6.162-6.162s6.162 2.759 6.162 6.162-2.759 6.162-6.162 6.162-6.162-2.759-6.162-6.162zm1.621 0c0 2.507 2.034 4.541 4.541 4.541s4.541-2.034 4.541-4.541-2.034-4.541-4.541-4.541-4.541 2.034-4.541 4.541zm9.741-6.362c0-.796.646-1.442 1.442-1.442s1.442.646 1.442 1.442-.646 1.442-1.442 1.442-1.442-.646-1.442-1.442z"/>
+              </svg>
+            </a>
+          {% endif %}
+          
+          {% if settings.social_youtube != blank %}
+            <a href="{{ settings.social_youtube }}" class="footer__social-link" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/>
+              </svg>
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="footer__copyright">
+        {{ section.settings.copyright_text }}
+      </div>
+      
+      <div class="footer__payments">
+        <img src="https://via.placeholder.com/50x30/ffffff/333333?text=Visa" alt="Visa">
+        <img src="https://via.placeholder.com/50x30/ffffff/333333?text=M-Pesa" alt="M-Pesa">
+        <img src="https://via.placeholder.com/50x30/ffffff/333333?text=PayPal" alt="PayPal">
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "column_1_title",
+      "label": "Column 1 title",
+      "default": "Customer Service"
+    },
+    {
+      "type": "link_list",
+      "id": "footer_menu_1",
+      "label": "Column 1 menu",
+      "default": "footer"
+    },
+    {
+      "type": "text",
+      "id": "column_2_title",
+      "label": "Column 2 title",
+      "default": "Information"
+    },
+    {
+      "type": "link_list",
+      "id": "footer_menu_2",
+      "label": "Column 2 menu",
+      "default": "footer"
+    },
+    {
+      "type": "text",
+      "id": "column_3_title",
+      "label": "Column 3 title",
+      "default": "Contact Us"
+    },
+    {
+      "type": "text",
+      "id": "contact_phone",
+      "label": "Phone number",
+      "default": "+254 700 000 000"
+    },
+    {
+      "type": "text",
+      "id": "contact_email",
+      "label": "Email address",
+      "default": "info@havitkenya.com"
+    },
+    {
+      "type": "text",
+      "id": "contact_address",
+      "label": "Address",
+      "default": "Nairobi, Kenya"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_title",
+      "label": "Newsletter title",
+      "default": "Newsletter"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_text",
+      "label": "Newsletter text",
+      "default": "Subscribe to get special offers and updates"
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Copyright text",
+      "default": "© 2025 Havit Kenya. All rights reserved."
+    }
+  ]
+}
+{% endschema %}

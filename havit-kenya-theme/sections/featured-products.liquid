@@ -1,0 +1,119 @@
+<section class="products section">
+  <div class="container">
+    <div class="products__header">
+      <h2 class="products__title">{{ section.settings.title }}</h2>
+      <div class="products__nav">
+        <button class="products__tab active" data-category="all">All</button>
+        <button class="products__tab" data-category="audio">Audio</button>
+        <button class="products__tab" data-category="gaming">Gaming</button>
+        <button class="products__tab" data-category="smart">Smart Life</button>
+      </div>
+    </div>
+
+    <div class="products__grid">
+      {% assign collection = collections[section.settings.collection] %}
+      {% for product in collection.products limit: section.settings.product_limit %}
+        <div class="product-card">
+          {% if product.compare_at_price > product.price %}
+            <span class="product-card__badge">
+              {{ 'products.product.on_sale' | t }}
+            </span>
+          {% endif %}
+          
+          <a href="{{ product.url }}" class="product-card__image">
+            {% if product.featured_image %}
+              {{ product.featured_image | image_url: width: 300 | image_tag:
+                class: 'product-card__image-img',
+                widths: '165, 240, 300, 375',
+                loading: 'lazy',
+                alt: product.featured_image.alt | default: product.title
+              }}
+            {% endif %}
+          </a>
+
+          <div class="product-card__content">
+            <h3 class="product-card__title">
+              <a href="{{ product.url }}">{{ product.title }}</a>
+            </h3>
+
+            <div class="product-card__price">
+              <span class="product-card__price-current">
+                {{ product.price | money }}
+              </span>
+              {% if product.compare_at_price > product.price %}
+                <span class="product-card__price-original">
+                  {{ product.compare_at_price | money }}
+                </span>
+              {% endif %}
+            </div>
+
+            {% if product.has_only_default_variant == false %}
+              <div class="product-card__colors">
+                {% for variant in product.variants limit: 4 %}
+                  {% if variant.option1 %}
+                    <span class="product-card__color" 
+                          style="background-color: {{ variant.option1 | handleize }};"
+                          title="{{ variant.option1 }}"></span>
+                  {% endif %}
+                {% endfor %}
+              </div>
+            {% endif %}
+
+            <div class="product-card__actions">
+              <button class="product-card__action" data-product-id="{{ product.id }}">
+                {{ 'products.product.add_to_cart' | t }}
+              </button>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    {% if section.settings.show_view_all %}
+      <div style="text-align: center; margin-top: 40px;">
+        <a href="{{ collections[section.settings.collection].url }}" class="btn">
+          {{ 'general.view_all' | t }}
+        </a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section title",
+      "default": "Featured Products"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "product_limit",
+      "min": 4,
+      "max": 12,
+      "step": 1,
+      "label": "Products to show",
+      "default": 8
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show 'View all' button",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Products"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,88 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-banner",
+      "blocks": {
+        "slide-1": {
+          "type": "slide",
+          "settings": {
+            "heading": "Premium Audio & Gaming Gear",
+            "subheading": "Experience superior sound quality with Havit's latest collection",
+            "button_label": "Shop Now",
+            "button_link": "/collections/all",
+            "button_label_2": "Learn More",
+            "button_link_2": "/pages/about"
+          }
+        },
+        "slide-2": {
+          "type": "slide",
+          "settings": {
+            "heading": "Gaming Excellence",
+            "subheading": "Elevate your gaming experience with professional equipment",
+            "button_label": "Explore Gaming",
+            "button_link": "/collections/gaming"
+          }
+        }
+      },
+      "block_order": ["slide-1", "slide-2"]
+    },
+    "featured-products": {
+      "type": "featured-products",
+      "settings": {
+        "title": "New Products",
+        "product_limit": 8,
+        "show_view_all": true
+      }
+    },
+    "hot-sale": {
+      "type": "featured-products",
+      "settings": {
+        "title": "Hot Sale",
+        "product_limit": 8,
+        "show_view_all": true
+      }
+    },
+    "features": {
+      "type": "features",
+      "blocks": {
+        "feature-1": {
+          "type": "feature",
+          "settings": {
+            "icon": "shipping",
+            "title": "Fast Delivery",
+            "description": "Quick and reliable shipping across Kenya"
+          }
+        },
+        "feature-2": {
+          "type": "feature",
+          "settings": {
+            "icon": "payment",
+            "title": "Secure Payment",
+            "description": "Multiple payment options including M-Pesa"
+          }
+        },
+        "feature-3": {
+          "type": "feature",
+          "settings": {
+            "icon": "support",
+            "title": "24/7 Support",
+            "description": "Round the clock customer service"
+          }
+        },
+        "feature-4": {
+          "type": "feature",
+          "settings": {
+            "icon": "warranty",
+            "title": "Warranty Protection",
+            "description": "Genuine products with manufacturer warranty"
+          }
+        }
+      },
+      "block_order": ["feature-1", "feature-2", "feature-3", "feature-4"],
+      "settings": {
+        "title": "Why Choose Havit Kenya"
+      }
+    }
+  },
+  "order": ["hero", "featured-products", "hot-sale", "features"]
+}

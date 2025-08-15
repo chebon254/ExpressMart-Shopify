@@ -1,0 +1,144 @@
+<section class="features section">
+  <div class="container">
+    {% if section.settings.title != blank %}
+      <h2 class="section__title">{{ section.settings.title }}</h2>
+    {% endif %}
+    
+    <div class="features__grid">
+      {% for block in section.blocks %}
+        {% case block.type %}
+          {% when 'feature' %}
+            <div class="feature" {{ block.shopify_attributes }}>
+              <div class="feature__icon">
+                {% if block.settings.icon == 'shipping' %}
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 18H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7"></path>
+                    <path d="M14 18h7v4H14z"></path>
+                    <circle cx="7" cy="18" r="2"></circle>
+                    <path d="M15 18H9"></path>
+                  </svg>
+                {% elsif block.settings.icon == 'payment' %}
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                    <line x1="1" y1="10" x2="23" y2="10"></line>
+                  </svg>
+                {% elsif block.settings.icon == 'support' %}
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 9h6"></path>
+                    <path d="M9 13h6"></path>
+                    <path d="M9 17h6"></path>
+                    <path d="M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"></path>
+                  </svg>
+                {% elsif block.settings.icon == 'warranty' %}
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"></path>
+                    <polyline points="9 11 12 14 20 6"></polyline>
+                  </svg>
+                {% endif %}
+              </div>
+              
+              <h3 class="feature__title">{{ block.settings.title }}</h3>
+              <p class="feature__description">{{ block.settings.description }}</p>
+            </div>
+        {% endcase %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Features",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section title",
+      "default": "Why Choose Havit Kenya"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "shipping",
+              "label": "Shipping"
+            },
+            {
+              "value": "payment",
+              "label": "Payment"
+            },
+            {
+              "value": "support",
+              "label": "Support"
+            },
+            {
+              "value": "warranty",
+              "label": "Warranty"
+            }
+          ],
+          "default": "shipping"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Free Shipping"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Free delivery on orders over KES 5,000"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Features",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "shipping",
+            "title": "Fast Delivery",
+            "description": "Quick and reliable shipping across Kenya"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "payment",
+            "title": "Secure Payment",
+            "description": "Multiple payment options available"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "support",
+            "title": "24/7 Support",
+            "description": "Round the clock customer service"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "warranty",
+            "title": "Warranty Protection",
+            "description": "Genuine products with manufacturer warranty"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
